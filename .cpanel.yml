@@ -1,0 +1,6 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/thesand1/mim.thesandeshneupane.com
+    - /bin/mkdir -p "$DEPLOYPATH"
+    - /bin/cp -R * "$DEPLOYPATH"
