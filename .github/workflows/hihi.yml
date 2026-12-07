@@ -3,7 +3,7 @@ name: Deploy to cPanel Subdomain
 on:
   push:
     branches:
-      - main  # Change this to 'master' if your default branch is named master
+      - master  
 
 jobs:
   deploy:
