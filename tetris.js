@@ -58,6 +58,7 @@
   let lastFrameTime = 0;
   let dropElapsed = 0;
   let animationId = 0;
+  const visualEffects = [];
 
   function sanitizePlayerName(value) {
     return String(value ?? '')
@@ -109,6 +110,100 @@
     linesElement.textContent = String(lines);
     levelElement.textContent = String(level);
     bestElement.textContent = Math.max(highScore, score).toLocaleString();
+  }
+
+  function awardPoints(points, x = canvas.width / 2, y = canvas.height / 2) {
+    if (points <= 0) return;
+    score += points;
+    updateHud();
+    const now = performance.now();
+    let popup = null;
+    for (let index = visualEffects.length - 1; index >= 0; index -= 1) {
+      const effect = visualEffects[index];
+      if (effect.type === 'score' && now - effect.startedAt < 140) {
+        popup = effect;
+        break;
+      }
+    }
+    if (popup) {
+      popup.value += points;
+      popup.startedAt = now;
+      popup.x = x;
+      popup.y = y;
+    } else {
+      visualEffects.push({ type: 'score', value: points, x, y, startedAt: now, duration: 850 });
+    }
+  }
+
+  function showLineClearEffects(rows) {
+    const colors = ['#22d3ee', '#facc15', '#c084fc', '#fb923c', '#ffffff'];
+    const now = performance.now();
+    rows.forEach((row) => {
+      const y = row * CELL_SIZE + CELL_SIZE / 2;
+      visualEffects.push({ type: 'line', y, startedAt: now, duration: 300 });
+      for (let column = 0; column < COLUMNS; column += 1) {
+        for (let spark = 0; spark < 4; spark += 1) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = 45 + Math.random() * 145;
+          visualEffects.push({
+            type: 'spark',
+            x: column * CELL_SIZE + CELL_SIZE / 2,
+            y,
+            velocityX: Math.cos(angle) * speed,
+            velocityY: Math.sin(angle) * speed - 35,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2 + Math.random() * 3,
+            startedAt: now,
+            duration: 720
+          });
+        }
+      }
+    });
+  }
+
+  function drawEffects() {
+    const now = performance.now();
+    for (let index = visualEffects.length - 1; index >= 0; index -= 1) {
+      const effect = visualEffects[index];
+      const elapsed = now - effect.startedAt;
+      if (elapsed >= effect.duration) {
+        visualEffects.splice(index, 1);
+        continue;
+      }
+      const progress = elapsed / effect.duration;
+      context.save();
+      if (effect.type === 'line') {
+        context.globalAlpha = (1 - progress) * 0.8;
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, effect.y - CELL_SIZE / 2, canvas.width, CELL_SIZE);
+        context.globalAlpha = (1 - progress) * 0.45;
+        context.fillStyle = '#22d3ee';
+        context.fillRect(0, effect.y - CELL_SIZE / 2 + 5, canvas.width, CELL_SIZE - 10);
+      } else if (effect.type === 'spark') {
+        const seconds = elapsed / 1000;
+        const x = effect.x + effect.velocityX * seconds;
+        const y = effect.y + effect.velocityY * seconds + 180 * seconds * seconds;
+        context.globalAlpha = 1 - progress;
+        context.fillStyle = effect.color;
+        context.shadowColor = effect.color;
+        context.shadowBlur = 9;
+        context.beginPath();
+        context.arc(x, y, effect.size * (1 - progress * 0.45), 0, Math.PI * 2);
+        context.fill();
+      } else if (effect.type === 'score') {
+        context.globalAlpha = 1 - progress;
+        context.font = 'bold 22px system-ui, sans-serif';
+        context.textAlign = 'center';
+        context.lineWidth = 4;
+        context.strokeStyle = 'rgba(11, 17, 32, 0.9)';
+        context.fillStyle = '#fef08a';
+        const y = effect.y - progress * 34;
+        const label = `+${effect.value.toLocaleString()}`;
+        context.strokeText(label, effect.x, y);
+        context.fillText(label, effect.x, y);
+      }
+      context.restore();
+    }
   }
 
   function dropInterval() {
@@ -163,10 +258,12 @@
         if (type) drawCell(context, columnIndex, rowIndex, COLORS[type], CELL_SIZE);
       });
     });
-    if (!currentPiece) return;
-    const landingY = ghostY();
-    drawMatrix(context, currentPiece.matrix, currentPiece.x, landingY, COLORS[currentPiece.type], CELL_SIZE, 0.22);
-    drawMatrix(context, currentPiece.matrix, currentPiece.x, currentPiece.y, COLORS[currentPiece.type], CELL_SIZE);
+    if (currentPiece) {
+      const landingY = ghostY();
+      drawMatrix(context, currentPiece.matrix, currentPiece.x, landingY, COLORS[currentPiece.type], CELL_SIZE, 0.22);
+      drawMatrix(context, currentPiece.matrix, currentPiece.x, currentPiece.y, COLORS[currentPiece.type], CELL_SIZE);
+    }
+    drawEffects();
   }
 
   function drawPreview(target, type, previewCanvas) {
@@ -236,16 +333,23 @@
   }
 
   function clearLines() {
+    const clearedRows = board.reduce((rows, row, index) => {
+      if (row.every(Boolean)) rows.push(index);
+      return rows;
+    }, []);
     const remaining = board.filter((row) => row.some((cell) => !cell));
-    const cleared = ROWS - remaining.length;
+    const cleared = clearedRows.length;
     if (!cleared) return 0;
     board = Array.from({ length: cleared }, () => Array(COLUMNS).fill(null)).concat(remaining);
+    showLineClearEffects(clearedRows);
     const points = [0, 100, 300, 500, 800][cleared] || 0;
     const scoringLevel = level;
-    score += points * scoringLevel;
+    const earned = points * scoringLevel;
+    const popupY = Math.max(28, Math.min(...clearedRows) * CELL_SIZE - 4);
+    awardPoints(earned, canvas.width / 2, popupY);
     lines += cleared;
     level = Math.floor(lines / 10) + 1;
-    statusElement.textContent = `${cleared} ${cleared === 1 ? 'line' : 'lines'} cleared! +${(points * scoringLevel).toLocaleString()} points.`;
+    statusElement.textContent = `${cleared} ${cleared === 1 ? 'line' : 'lines'} cleared! +${earned.toLocaleString()} points.`;
     updateHud();
     return cleared;
   }
@@ -274,8 +378,7 @@
     if (!active || paused || !currentPiece) return;
     if (movePiece(0, 1)) {
       if (softDrop) {
-        score += 1;
-        updateHud();
+        awardPoints(1, (currentPiece.x + 2) * CELL_SIZE, (currentPiece.y + 1) * CELL_SIZE);
       }
     } else {
       lockPiece();
@@ -287,8 +390,8 @@
     if (!active || paused || !currentPiece) return;
     let distance = 0;
     while (movePiece(0, 1)) distance += 1;
-    score += distance * 2;
-    updateHud();
+    const points = distance * 2;
+    awardPoints(points, (currentPiece.x + 2) * CELL_SIZE, Math.max(28, (currentPiece.y + 1) * CELL_SIZE));
     lockPiece();
   }
 
@@ -333,6 +436,7 @@
   function resetGame() {
     board = Array.from({ length: ROWS }, () => Array(COLUMNS).fill(null));
     bag = [];
+    visualEffects.length = 0;
     score = 0;
     lines = 0;
     level = 1;
