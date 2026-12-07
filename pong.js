@@ -97,7 +97,7 @@ function predictPongIntercept(targetX) {
   return minY + (reflectedY <= range ? reflectedY : range * 2 - reflectedY);
 }
 
-function stopPong(){ if(pongAnimationId){ cancelAnimationFrame(pongAnimationId); pongAnimationId = null; } pongRunning = false; }
+function stopPong(){ if(pongAnimationId){ cancelAnimationFrame(pongAnimationId); pongAnimationId = null; } pongRunning = false; touchPaddles.clear(); updateTouchPaddleKeys(); }
 
 function endPongIfNeeded(){ if(leftScore>=PONG_WINNING_SCORE || rightScore>=PONG_WINNING_SCORE){ const winner = leftScore>rightScore ? pongLeftLabel.textContent : pongRightLabel.textContent; setPongStatus(`${winner} wins the match!`); pongEndActions.classList.remove('hidden'); pongStatus.classList.remove('hidden'); stopPong(); return true; } return false; }
 
@@ -106,15 +106,16 @@ function startPong(){ if(pongRunning) return; pongPlayerOne = sanitizePlayerName
   const pongLoop = () => {
     if(!pongRunning) return;
 
+    updateTouchPaddleKeys();
     const paddleHeight = 90;
     const paddleSpeed = 7;
 
-    if (keys.w) leftPaddleY = Math.max(0,leftPaddleY-paddleSpeed);
-    if (keys.s) leftPaddleY = Math.min(pongCanvas.height-paddleHeight,leftPaddleY+paddleSpeed);
+    if (keys.w || touchPaddleKeys.w) leftPaddleY = Math.max(0,leftPaddleY-paddleSpeed);
+    if (keys.s || touchPaddleKeys.s) leftPaddleY = Math.min(pongCanvas.height-paddleHeight,leftPaddleY+paddleSpeed);
 
     if (pongMode === 'multiplayer'){
-      if (keys.arrowUp) rightPaddleY = Math.max(0,rightPaddleY-paddleSpeed);
-      if (keys.arrowDown) rightPaddleY = Math.min(pongCanvas.height-paddleHeight,rightPaddleY+paddleSpeed);
+      if (keys.arrowUp || touchPaddleKeys.arrowUp) rightPaddleY = Math.max(0,rightPaddleY-paddleSpeed);
+      if (keys.arrowDown || touchPaddleKeys.arrowDown) rightPaddleY = Math.min(pongCanvas.height-paddleHeight,rightPaddleY+paddleSpeed);
     } else {
       const rightPaddleX = pongCanvas.width - 27;
       const predictedY = pongDifficulty === 'easy'
@@ -148,6 +149,44 @@ function startPong(){ if(pongRunning) return; pongPlayerOne = sanitizePlayerName
 
 // key handling shared
 const keys = { w:false, s:false, arrowUp:false, arrowDown:false };
+const touchPaddles = new Map();
+const touchPaddleKeys = { w: false, s: false, arrowUp: false, arrowDown: false };
+
+function updateTouchPaddleKeys() {
+  touchPaddleKeys.w = false;
+  touchPaddleKeys.s = false;
+  touchPaddleKeys.arrowUp = false;
+  touchPaddleKeys.arrowDown = false;
+  touchPaddles.forEach(({ side, y }) => {
+    const paddleY = side === 'left' ? leftPaddleY : rightPaddleY;
+    if (y < paddleY) touchPaddleKeys[side === 'left' ? 'w' : 'arrowUp'] = true;
+    else if (y > paddleY + 90) touchPaddleKeys[side === 'left' ? 's' : 'arrowDown'] = true;
+  });
+}
+
+pongCanvas.addEventListener('pointerdown', (event) => {
+  if (event.pointerType !== 'touch' || !pongRunning) return;
+  event.preventDefault();
+  const bounds = pongCanvas.getBoundingClientRect();
+  const side = pongMode === 'single' || event.clientX < bounds.left + bounds.width / 2 ? 'left' : 'right';
+  touchPaddles.set(event.pointerId, {
+    side,
+    y: (event.clientY - bounds.top) / bounds.height * pongCanvas.height
+  });
+  pongCanvas.setPointerCapture(event.pointerId);
+});
+pongCanvas.addEventListener('pointermove', (event) => {
+  if (event.pointerType !== 'touch' || !touchPaddles.has(event.pointerId)) return;
+  const bounds = pongCanvas.getBoundingClientRect();
+  const touch = touchPaddles.get(event.pointerId);
+  touch.y = (event.clientY - bounds.top) / bounds.height * pongCanvas.height;
+});
+function releasePongTouch(event) {
+  touchPaddles.delete(event.pointerId);
+}
+pongCanvas.addEventListener('pointerup', releasePongTouch);
+pongCanvas.addEventListener('pointercancel', releasePongTouch);
+pongCanvas.addEventListener('lostpointercapture', releasePongTouch);
 window.addEventListener('keydown',(e)=>{ if(e.target instanceof Element && e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return; if(e.key==='w'||e.key==='W') keys.w=true; if(e.key==='s'||e.key==='S') keys.s=true; if(e.key==='ArrowUp') keys.arrowUp=true; if(e.key==='ArrowDown') keys.arrowDown=true; });
 window.addEventListener('keyup',(e)=>{ if(e.key==='w'||e.key==='W') keys.w=false; if(e.key==='s'||e.key==='S') keys.s=false; if(e.key==='ArrowUp') keys.arrowUp=false; if(e.key==='ArrowDown') keys.arrowDown=false; });
 

@@ -748,6 +748,32 @@ class Controls {
     document.addEventListener('keyup', (e) => {
       this.keys[e.code] = false;
     });
+
+    const canvas = document.getElementById('retro-game-canvas');
+    let touchStart = null;
+    canvas.addEventListener('pointerdown', (event) => {
+      if (event.pointerType !== 'touch' || !document.body.classList.contains('game-experience-playing')) return;
+      event.preventDefault();
+      touchStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointerup', (event) => {
+      if (event.pointerType !== 'touch' || !touchStart || event.pointerId !== touchStart.pointerId) return;
+      event.preventDefault();
+      const deltaX = event.clientX - touchStart.x;
+      const deltaY = event.clientY - touchStart.y;
+      touchStart = null;
+      if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 24) return;
+      if (Math.abs(deltaX) > Math.abs(deltaY)) {
+        if (deltaX < 0) this.callbacks.left?.();
+        else this.callbacks.right?.();
+      } else if (deltaY < 0) {
+        this.callbacks.boost?.();
+      }
+    });
+    canvas.addEventListener('pointercancel', () => {
+      touchStart = null;
+    });
   }
 
   onLeft(callback) { this.callbacks.left = callback; }

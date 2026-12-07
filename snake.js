@@ -298,6 +298,27 @@
     button.addEventListener('click', () => setDirection(button.dataset.snakeDirection));
   });
 
+  let touchStart = null;
+  boardElement.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || !state.running || state.paused) return;
+    event.preventDefault();
+    touchStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+    boardElement.setPointerCapture(event.pointerId);
+  });
+  boardElement.addEventListener('pointerup', (event) => {
+    if (event.pointerType !== 'touch' || !touchStart || event.pointerId !== touchStart.pointerId) return;
+    event.preventDefault();
+    const deltaX = event.clientX - touchStart.x;
+    const deltaY = event.clientY - touchStart.y;
+    touchStart = null;
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 24) return;
+    if (Math.abs(deltaX) > Math.abs(deltaY)) setDirection(deltaX < 0 ? 'left' : 'right');
+    else setDirection(deltaY < 0 ? 'up' : 'down');
+  });
+  boardElement.addEventListener('pointercancel', () => {
+    touchStart = null;
+  });
+
   document.addEventListener('keydown', (event) => {
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
     const keyDirections = {

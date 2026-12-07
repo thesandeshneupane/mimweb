@@ -19,7 +19,10 @@
     'memorymatch.html': 'Find matching pairs solo or compete with a friend in pass-and-play.',
     'minesweeper.html': 'Reveal safe squares, flag hidden mines, and clear the board.',
     'sudoku.html': 'Fill the grid so every row, column, and 3 x 3 box has each number.',
-    'snake.html': 'Eat the food, grow longer, and avoid the walls and your tail.'
+    'snake.html': 'Eat the food, grow longer, and avoid the walls and your tail.',
+    'arrowahead.html': 'Rotate arrows to guide your trail from the start to the exit.',
+    'retro.html': 'Steer through traffic, avoid crashes, and build the highest score.',
+    '2048.html': 'Slide matching numbered tiles together and try to reach 2048.'
   };
 
   const fileName = window.location.pathname.split('/').pop();
@@ -27,7 +30,7 @@
   if (!description) return;
 
   const setup = document.querySelector(
-    '.setup-panel, .pong-setup, .wordguess-stage, .ludo-setup, .snl-setup'
+    '.setup-panel, .pong-setup, .wordguess-stage, .ludo-setup, .snl-setup, .arrowahead-start-form, .retro-start-panel'
   );
   if (!setup) return;
 

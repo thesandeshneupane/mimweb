@@ -1463,6 +1463,259 @@ button {
   }
 }
 
+body.game-experience-active {
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+
+body.game-experience-active .app-shell {
+  display: block;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+body.game-experience-active .game-screen {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+body.game-experience-active .game-container {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: auto;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.game-experience-playing .game-container > .back-btn,
+body.game-experience-playing .game-container h1,
+body.game-experience-playing .game-container .game-description,
+body.game-experience-playing .game-container .score-records,
+body.game-experience-playing .game-container .tetris-kicker,
+body.game-experience-playing .game-container .stackit-kicker,
+body.game-experience-playing .game-container .battleship-kicker,
+body.game-experience-playing .game-container .wordguess-kicker,
+body.game-experience-playing .game-container .arrowahead-kicker,
+body.game-experience-playing .game-container .retro-menu-link,
+body.game-experience-playing .game-container .brickbreaker-instructions,
+body.game-experience-playing .game-container .flappy-instructions,
+body.game-experience-playing .game-container .stackit-controls,
+body.game-experience-playing .game-container .tile2048-controls,
+body.game-experience-playing .game-container .arcade-player-name,
+body.game-experience-playing .game-container #flappyCurrentPlayer {
+  display: none !important;
+}
+
+body.game-experience-active .game-controls-description,
+body.game-experience-active .game-container .tetris-help,
+body.game-experience-active .tetris-touch-controls,
+body.game-experience-active .snake-instructions,
+body.game-experience-active .snake-controls,
+body.game-experience-active .pong-controls,
+body.game-experience-active #retro-controls {
+  display: none !important;
+}
+
+body.game-experience-playing .game-container > header:not(.tile2048-header) > p:not(.tetris-best),
+body.game-experience-playing .game-container > p:not([role="status"]) {
+  display: none !important;
+}
+
+body.game-experience-playing .tile2048-header > div:first-child,
+body.game-experience-playing .tetris-heading > div:first-child {
+  display: none;
+}
+
+body.game-experience-active [data-game-experience-utility],
+body.game-experience-playing .game-actions {
+  display: none !important;
+}
+
+body.game-experience-ended [data-game-experience-utility],
+body.game-experience-ended .game-actions:not(.hidden) {
+  display: flex !important;
+}
+
+body.game-experience-paused #tetrisOverlay {
+  display: none !important;
+}
+
+body.game-experience-playing .score-records {
+  display: none !important;
+}
+
+body.game-experience-active :is(
+  .tile2048-scores,
+  .tetris-hud,
+  .flappy-hud,
+  .brickbreaker-hud,
+  .breakthebrick-hud,
+  .multiball-hud,
+  .stackit-hud,
+  .arrowahead-hud,
+  .pong-score,
+  #retro-hud,
+  .battleship-fleet-stats
+) {
+  position: fixed;
+  z-index: 40;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(6px, env(safe-area-inset-right));
+  width: auto;
+  max-width: min(94vw, 460px);
+  gap: 4px;
+  margin: 0;
+  padding: 5px;
+  border-radius: 9px;
+  font-size: 0.72rem;
+  opacity: 0.94;
+}
+
+body.game-experience-active :is(
+  .tile2048-scores,
+  .tetris-hud,
+  .flappy-hud,
+  .brickbreaker-hud,
+  .breakthebrick-hud,
+  .multiball-hud,
+  .stackit-hud,
+  .arrowahead-hud,
+  .pong-score,
+  #retro-hud
+) > * {
+  min-width: 0;
+  padding: 4px 6px;
+}
+
+.game-experience-intro {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  padding: 24px;
+  color: #e2e8f0;
+  background: rgba(15, 23, 42, 0.97);
+  text-align: center;
+}
+
+.game-experience-intro h2 {
+  color: #f8fafc;
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+}
+
+.game-experience-intro p {
+  max-width: 36rem;
+  color: #cbd5e1;
+  line-height: 1.6;
+}
+
+.game-controls-description {
+  max-width: 44rem;
+  color: #cbd5e1;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.game-experience-intro-start {
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 10px;
+  color: #082f49;
+  background: #67e8f9;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.game-experience-intro-start:focus-visible {
+  outline: 3px solid #f8fafc;
+  outline-offset: 3px;
+}
+
+.game-experience-announcement {
+  position: fixed;
+  z-index: 1100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.2);
+  pointer-events: none;
+}
+
+.game-experience-announcing .game-container .status,
+.game-experience-announcing .game-container [role="status"]:not(.game-experience-announcement),
+.game-experience-announcing .game-container [class*="result"],
+.game-experience-announcing .game-container [id*="Result"],
+.game-experience-announcing .game-container [id*="Winner"],
+.game-experience-announcing .game-container [id*="winner"],
+.game-experience-announcing .game-container [class*="winner"],
+.game-experience-announcing .game-container .guess-feedback,
+.game-experience-announcing .game-container .guess-turn-card,
+.game-experience-announcing .game-container [id*="GameOver"],
+.game-experience-announcing .game-container [id*="gameover"],
+.game-experience-announcing .game-container .gameover-content,
+.game-experience-announcing .game-container .gameover-panel {
+  visibility: hidden !important;
+}
+
+.game-experience-announcement-card {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: min(42rem, 100%);
+  padding: 20px 24px;
+  border: 1px solid rgba(103, 232, 249, 0.45);
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.97);
+  box-shadow: 0 18px 60px rgba(2, 6, 23, 0.55);
+  text-align: center;
+}
+
+.game-experience-announcement-card h2 {
+  margin: 0;
+  color: #67e8f9;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
+.game-experience-announcement-card p {
+  max-width: 38rem;
+  margin: 0;
+  color: #e2e8f0;
+  font-size: clamp(1rem, 3vw, 1.3rem);
+  line-height: 1.55;
+}
+
+#tetrisCanvas,
+#snakeBoard,
+#retro-game-canvas,
+#pongCanvas {
+  touch-action: none;
+}
+
+@media (max-width: 600px) {
+  body.game-experience-active .game-container {
+    gap: 6px;
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
+  }
+}
+
 .menu-footer {
   margin-top: 52px;
   padding-top: 28px;
@@ -6998,6 +7251,59 @@ button {
 
   .chess-square.is-capture::before {
     border-width: 3px;
+  }
+}
+
+body.game-experience-active .app-shell.backgammon-screen {
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+body.game-experience-active .app-shell .game-screen {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 100dvh;
+  padding: 0;
+}
+
+body.game-experience-active .game-screen .game-container {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  overflow: auto;
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  border-radius: 0;
+  box-shadow: none;
+}
+
+body.game-experience-playing .back-btn {
+  display: none !important;
+}
+
+body.game-experience-active #retroSection #retro-hud {
+  position: fixed;
+  top: max(6px, env(safe-area-inset-top));
+  right: max(6px, env(safe-area-inset-right));
+  left: auto;
+  min-width: 0;
+  max-width: min(94vw, 460px);
+  padding: 4px;
+  gap: 4px;
+}
+
+body.game-experience-active #retroSection #retro-hud .hud-item {
+  min-width: 0;
+  padding: 4px 6px;
+}
+
+@media (max-width: 600px) {
+  body.game-experience-active .game-screen .game-container {
+    gap: 6px;
+    padding: max(6px, env(safe-area-inset-top)) max(6px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left));
   }
 }
 

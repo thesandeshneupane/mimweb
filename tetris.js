@@ -450,6 +450,35 @@
   document.querySelectorAll('[data-tetris-control]').forEach((button) => {
     button.addEventListener('click', () => performControl(button.dataset.tetrisControl));
   });
+  let touchStart = null;
+  canvas.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || !active || paused) return;
+    event.preventDefault();
+    touchStart = { x: event.clientX, y: event.clientY, pointerId: event.pointerId };
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener('pointerup', (event) => {
+    if (event.pointerType !== 'touch' || !touchStart || event.pointerId !== touchStart.pointerId) return;
+    event.preventDefault();
+    const deltaX = event.clientX - touchStart.x;
+    const deltaY = event.clientY - touchStart.y;
+    touchStart = null;
+
+    if (Math.max(Math.abs(deltaX), Math.abs(deltaY)) < 24) {
+      performControl('rotate');
+    } else if (Math.abs(deltaX) > Math.abs(deltaY)) {
+      const moves = Math.min(4, Math.max(1, Math.floor(Math.abs(deltaX) / 60)));
+      for (let move = 0; move < moves; move += 1) performControl(deltaX < 0 ? 'left' : 'right');
+    } else if (deltaY > 0) {
+      const moves = Math.min(4, Math.max(1, Math.floor(deltaY / 70)));
+      for (let move = 0; move < moves; move += 1) performControl('down');
+    } else {
+      performControl('drop');
+    }
+  });
+  canvas.addEventListener('pointercancel', () => {
+    touchStart = null;
+  });
   document.addEventListener('keydown', (event) => {
     if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
     const keyActions = {
