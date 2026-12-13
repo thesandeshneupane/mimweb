@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Play local air hockey against a friend or a bot with adjustable difficulty." />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Air Hockey | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container airhockey-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <h1>Air Hockey</h1>
+
+        <form class="setup-panel setup-form" id="airHockeyForm">
+          <h2>Set Up Your Match</h2>
+          <p>Share the screen, defend your goal, and be first to score five.</p>
+          <div class="mode-switcher" role="group" aria-label="Choose an opponent">
+            <button type="button" class="mode-btn active" data-airhockey-mode="multiplayer" aria-pressed="true">2 Players</button>
+            <button type="button" class="mode-btn" data-airhockey-mode="single" aria-pressed="false">Play vs Bot</button>
+          </div>
+          <label for="airHockeyPlayerOne">Player 1 name</label>
+          <input id="airHockeyPlayerOne" type="text" maxlength="18" placeholder="Player 1" autocomplete="nickname" />
+          <div id="airHockeyPlayerTwoGroup">
+            <label for="airHockeyPlayerTwo">Player 2 name</label>
+            <input id="airHockeyPlayerTwo" type="text" maxlength="18" placeholder="Player 2" autocomplete="nickname" />
+          </div>
+          <div class="difficulty-group hidden" id="airHockeyDifficultyGroup">
+            <label>Bot difficulty</label>
+            <div class="difficulty-switcher" role="group" aria-label="Bot difficulty">
+              <button type="button" class="difficulty-btn active" data-airhockey-difficulty="easy" aria-pressed="true">Easy</button>
+              <button type="button" class="difficulty-btn" data-airhockey-difficulty="medium" aria-pressed="false">Medium</button>
+              <button type="button" class="difficulty-btn" data-airhockey-difficulty="hard" aria-pressed="false">Hard</button>
+            </div>
+          </div>
+          <button type="submit" class="start-btn">Start Match</button>
+        </form>
+
+        <section class="airhockey-game-area hidden" id="airHockeyGameArea">
+          <div class="airhockey-hud" aria-label="Match score">
+            <div class="airhockey-score">
+              <span class="airhockey-score-name" id="airHockeyPlayerOneLabel">Player 1</span>
+              <strong class="airhockey-score-value" id="airHockeyPlayerOneScore">0</strong>
+            </div>
+            <div class="airhockey-score">
+              <span class="airhockey-score-name" id="airHockeyPlayerTwoLabel">Player 2</span>
+              <strong class="airhockey-score-value" id="airHockeyPlayerTwoScore">0</strong>
+            </div>
+          </div>
+          <p class="airhockey-status" id="airHockeyStatus" role="status" aria-live="polite">First to five goals wins.</p>
+          <canvas
+            class="airhockey-table"
+            id="airHockeyCanvas"
+            width="600"
+            height="800"
+            data-orientation="portrait"
+            tabindex="0"
+            aria-label="Air hockey table. Drag on your half to move your paddle."
+          ></canvas>
+        </section>
+
+        <div class="game-actions hidden" id="airHockeyActions">
+          <button type="button" class="action-btn" id="airHockeyPlayAgain">Play Again</button>
+          <a class="action-btn secondary" href="menu.html">Main Menu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="setup-descriptions.js"></script>
+  <script src="airhockey.js"></script>
+  <script src="game-experience.js"></script>
+</body>
+</html>

@@ -42,6 +42,7 @@
   const startScreens = {
     '2048.html': '.game-experience-intro',
     'arrowahead.html': '#arrowStartForm',
+    'airhockey.html': '#airHockeyForm',
     'backgammon.html': '#backgammonSetup',
     'battleship.html': '#battleshipSetupPanel',
     'breakthebrick.html': '#breakBrickStartBtn',
@@ -74,6 +75,7 @@
   const controlInstructions = {
     '2048.html': 'Keyboard: arrow keys. Touch: swipe in the direction you want the tiles to move.',
     'arrowahead.html': 'Touch: tap arrow tiles to rotate them and guide the trail to the exit.',
+    'airhockey.html': 'Player 1 uses W/A/S/D; Player 2 uses the arrow keys. In bot mode, Player 1 uses W/A/S/D. Touch: drag your paddle on your half of the table.',
     'backgammon.html': 'Touch: tap the die to roll, then tap a checker and its destination.',
     'battleship.html': 'Touch: tap the board to place ships and target coordinates; use Rotate to change ship direction.',
     'breakthebrick.html': 'Touch: drag to aim, then tap to launch. Keyboard: use the arrow keys to aim.',
@@ -106,6 +108,7 @@
   const winExplanations = {
     '2048.html': 'The game ends when 2048 is reached or no valid moves remain.',
     'arrowahead.html': 'The trail was guided safely from the start to the exit.',
+    'airhockey.html': 'The first player to score five goals wins the match.',
     'backgammon.html': 'The winner bore off all 15 of their checkers first.',
     'battleship.html': 'Every ship in the opposing fleet was sunk.',
     'breakthebrick.html': 'The run ended after the player cleared the brick field or used all lives.',
