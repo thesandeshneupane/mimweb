@@ -23,8 +23,18 @@
         <br />
         <p>Boards adapt to your screen. Some games are easier to play in landscape.</p>
         <h1>Choose a Game</h1>
+        <label class="game-search-label" for="gameSearch">Find a game</label>
+        <input
+          class="game-search"
+          id="gameSearch"
+          type="search"
+          placeholder="Search games by name or description..."
+          autocomplete="off"
+          aria-controls="multiplayerGames singlePlayerGames"
+        />
+        <p class="game-search-results" id="gameSearchResults" role="status" aria-live="polite" hidden></p>
       </div>
-      <div class="menu-group">
+      <div class="menu-group" id="multiplayerGames">
         <h2>Multiplayer Games</h2>
         <div class="game-cards">
           <a class="game-card" href="tictactoe.html">
@@ -115,7 +125,7 @@
         </div>
       </div>
 
-      <div class="menu-group">
+      <div class="menu-group" id="singlePlayerGames">
         <h2>Single Player Games</h2>
         <div class="game-cards">
           <a class="game-card" href="retro.html">
@@ -194,5 +204,6 @@
       </footer>
     </section>
   </main>
+  <script src="menu.js"></script>
 </body>
 </html>

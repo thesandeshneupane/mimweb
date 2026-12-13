@@ -809,6 +809,40 @@ button {
   margin-top: 42px;
 }
 
+.game-search-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #cbd5e1;
+  font-weight: 700;
+}
+
+.game-search {
+  width: min(100%, 520px);
+  min-height: 48px;
+  padding: 11px 15px;
+  border: 1px solid #475569;
+  border-radius: 12px;
+  background: #0b1120;
+  color: #f8fafc;
+  font: inherit;
+}
+
+.game-search:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+.game-search-results {
+  margin-top: 12px;
+  color: #cbd5e1;
+}
+
+.game-card[hidden],
+.menu-group[hidden],
+.game-search-results[hidden] {
+  display: none;
+}
+
 .menu-group h2 {
   font-size: 1.5rem;
   margin-bottom: 22px;
