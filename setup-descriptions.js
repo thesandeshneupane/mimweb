@@ -2,7 +2,7 @@
   const descriptions = {
     'tictactoe.html': 'Play classic turns against another player or the bot.',
     'pong.html': 'Race the ball and defend your side.',
-    'airhockey.html': 'Share the screen, defend your goal, and score five goals before your opponent.',
+    'airhockey.html': 'Share the screen, defend your goal, and score three goals before your opponent.',
     'connect.html': 'Drop four discs in a row horizontally, vertically, or diagonally.',
     'dotsandboxes.html': 'Take turns drawing lines, claim boxes, and win the most points.',
     'mancala.html': "Sow seeds, capture your opponent's pieces, and claim the most.",

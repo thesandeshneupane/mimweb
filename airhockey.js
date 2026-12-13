@@ -9,7 +9,7 @@
   const GOAL_WIDTH = 210;
   const PUCK_RADIUS = 13;
   const PADDLE_RADIUS = 38;
-  const WINNING_SCORE = 5;
+  const WINNING_SCORE = 3;
 
   const form = document.getElementById('airHockeyForm');
   const setup = form;
