@@ -8095,13 +8095,44 @@ body[data-theme] .game-container .snake-cell:not(.snake-body, .snake-head, .snak
   background: var(--playfield-cell);
 }
 
-body[data-theme] .game-container :is(.ludo-cell, .ludo-base-red, .ludo-base-green, .ludo-base-yellow, .ludo-base-blue, .ludo-track, .ludo-safe) {
-  background: var(--playfield-cell);
-}
-
 body[data-theme] .game-container .ludo-cell {
+  background: var(--playfield-cell);
   border-color: var(--playfield-border);
 }
+
+body[data-theme="dark"] .game-container .ludo-base-red { background: #7f1d1d; }
+body[data-theme="dark"] .game-container .ludo-base-green { background: #14532d; }
+body[data-theme="dark"] .game-container .ludo-base-yellow { background: #713f12; }
+body[data-theme="dark"] .game-container .ludo-base-blue { background: #1e3a8a; }
+
+body[data-theme="light"] .game-container .ludo-base-red { background: #fee2e2; }
+body[data-theme="light"] .game-container .ludo-base-green { background: #dcfce7; }
+body[data-theme="light"] .game-container .ludo-base-yellow { background: #fef3c7; }
+body[data-theme="light"] .game-container .ludo-base-blue { background: #dbeafe; }
+
+body[data-theme="dark"] .game-container .ludo-track { background: #e2e8f0; }
+body[data-theme="light"] .game-container .ludo-track { background: #ffffff; }
+
+body[data-theme] .game-container .ludo-safe { background: #fde68a; }
+body[data-theme] .game-container .ludo-yard-slot { background: #f8fafc; }
+
+body[data-theme="dark"] .game-container .ludo-start-red,
+body[data-theme="dark"] .game-container .ludo-home-lane-red { background: #ef4444; }
+body[data-theme="dark"] .game-container .ludo-start-green,
+body[data-theme="dark"] .game-container .ludo-home-lane-green { background: #22c55e; }
+body[data-theme="dark"] .game-container .ludo-start-yellow,
+body[data-theme="dark"] .game-container .ludo-home-lane-yellow { background: #facc15; }
+body[data-theme="dark"] .game-container .ludo-start-blue,
+body[data-theme="dark"] .game-container .ludo-home-lane-blue { background: #3b82f6; }
+
+body[data-theme="light"] .game-container .ludo-start-red,
+body[data-theme="light"] .game-container .ludo-home-lane-red { background: #f87171; }
+body[data-theme="light"] .game-container .ludo-start-green,
+body[data-theme="light"] .game-container .ludo-home-lane-green { background: #4ade80; }
+body[data-theme="light"] .game-container .ludo-start-yellow,
+body[data-theme="light"] .game-container .ludo-home-lane-yellow { background: #facc15; }
+body[data-theme="light"] .game-container .ludo-start-blue,
+body[data-theme="light"] .game-container .ludo-home-lane-blue { background: #60a5fa; }
 
 body[data-theme] .game-container .snl-cell,
 body[data-theme] .game-container .snl-cell.is-light,
@@ -8294,5 +8325,30 @@ body.game-experience-active .tic-tac-toe-panel .board,
 body.game-experience-active .tile2048-panel .tile2048-board-wrap {
   width: min(100%, 60dvh, 560px);
   margin-inline: auto;
+}
+
+body.game-experience-active .game-container :is(aside, [class*="sidebar"], [class*="side-panel"]) {
+  display: none !important;
+}
+
+body.game-experience-active :is(.ludo-layout, .snl-layout) {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+body.game-experience-active :is(.ludo-board-wrap, .snl-board-wrap) {
+  width: min(100%, 94vw, calc(100dvh - 180px), 760px);
+  margin-inline: auto;
+}
+
+body.game-experience-active .tetris-layout {
+  width: min(100%, 92vw, calc((100dvh - 120px) / 2), 360px);
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: center;
+}
+
+body.game-experience-active .tetris-stage {
+  width: 100%;
 }
 
