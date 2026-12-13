@@ -7341,3 +7341,190 @@ body.game-experience-active #retroSection #retro-hud .hud-item {
   }
 }
 
+body[data-theme="light"] {
+  color-scheme: light;
+  background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+  color: #1e293b;
+}
+
+body[data-theme="light"] .main-menu,
+body[data-theme="light"] .game-screen,
+body[data-theme="light"] .game-container {
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-container {
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 15px 40px rgba(15, 23, 42, 0.14);
+}
+
+body[data-theme="light"] .game-container[class*="panel"],
+body[data-theme="light"] .game-container [class*="panel"]:not([class*="board"]),
+body[data-theme="light"] .game-container [class*="card"]:not([class*="board"]),
+body[data-theme="light"] .game-container [class*="hud"] > div,
+body[data-theme="light"] .game-container [class*="player-card"],
+body[data-theme="light"] .game-container [class*="turn-card"],
+body[data-theme="light"] .game-container [class*="dice-card"],
+body[data-theme="light"] .game-container [class*="preview-card"],
+body[data-theme="light"] .game-container .game-actions,
+body[data-theme="light"] .game-container .score-records,
+body[data-theme="light"] .game-container .status,
+body[data-theme="light"] .game-container [class$="-status"] {
+  border-color: #cbd5e1;
+  background-color: #f1f5f9;
+  color: #1e293b;
+}
+
+body[data-theme="light"] .main-menu :is(p, h1, h2, label),
+body[data-theme="light"] .game-container :is(h1, h2, h3, h4, p, label, span, strong, small, li, dt, dd, legend, output, [role="status"]):not([class*="board"] *) {
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-container :is(.back-btn, a:not(.game-card)) {
+  color: #0369a1;
+}
+
+body[data-theme="light"] .game-card {
+  border-color: #cbd5e1;
+  background: linear-gradient(180deg, #ffffff, #f1f5f9);
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-card p,
+body[data-theme="light"] .menu-footer,
+body[data-theme="light"] .footer-copy p {
+  color: #475569;
+}
+
+body[data-theme="light"] .main-menu a {
+  color: #0369a1;
+}
+
+body[data-theme="light"] .menu-footer .footer-button {
+  border-color: #94a3b8;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-search {
+  border-color: #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-container :is(input, select, textarea) {
+  border-color: #94a3b8;
+  background-color: #ffffff;
+  color: #1e293b;
+  color-scheme: light;
+}
+
+body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .ludo-board-die, .arrowahead-button, .snake-direction-btn)) {
+  border-color: #94a3b8;
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .ludo-board-die, .arrowahead-button, .snake-direction-btn)):is(.active, [aria-pressed="true"], [aria-selected="true"]) {
+  border-color: #0284c7;
+  background-color: #dbeafe;
+  color: #0c4a6e;
+}
+
+body[data-theme="light"] :is(.game-experience-intro, .game-experience-announcement-card, .tetris-overlay, .tile2048-overlay, .gameover-panel, .gameover-content) :is(h1, h2, h3, p, span, strong, label) {
+  color: #1e293b;
+}
+
+body[data-theme="light"] .game-experience-intro {
+  color: #1e293b;
+  background: rgba(248, 250, 252, 0.97);
+}
+
+body[data-theme="light"] .game-experience-announcement {
+  color: #1e293b;
+  background: rgba(226, 232, 240, 0.3);
+}
+
+body[data-theme="light"] :is(.game-experience-announcement-card, .gameover-panel, .gameover-content) {
+  border-color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 18px 60px rgba(15, 23, 42, 0.18);
+}
+
+body[data-theme="light"] :is(.tetris-overlay, .tile2048-overlay) {
+  background-color: rgba(248, 250, 252, 0.96);
+}
+
+body[data-theme="light"] #retroSection {
+  background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+  color: #1e293b;
+}
+
+body[data-theme="light"] #retroSection .retro-start-overlay {
+  background: rgba(226, 232, 240, 0.92);
+}
+
+body[data-theme="light"] #retroSection .retro-start-panel,
+body[data-theme="light"] #retroSection .gameover-content {
+  border-color: #cbd5e1;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+}
+
+body[data-theme="light"] #retroSection .retro-start-panel :is(h1, p, label),
+body[data-theme="light"] #retroSection .gameover-content :is(h1, h2, p, span, strong) {
+  color: #1e293b;
+}
+
+body[data-theme="light"] #retroSection .retro-start-panel input {
+  border-color: #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+body[data-theme="light"] #retroSection :is(.retro-menu-link, .retro-score-records .score-record-line:first-child) {
+  color: #0369a1;
+}
+
+body[data-theme="light"] #retroSection :is(.retro-btn, .retro-control-btn) {
+  border-color: #94a3b8;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+body[data-theme="light"] #retroSection :is(.retro-btn, .retro-control-btn):is(:hover, :focus) {
+  border-color: #0284c7;
+  background: #dbeafe;
+  color: #0c4a6e;
+}
+
+.theme-toggle {
+  position: fixed;
+  z-index: 10000;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  min-height: 34px;
+  padding: 5px 10px;
+  border: 1px solid #64748b;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+body[data-theme="light"] .theme-toggle {
+  border-color: #94a3b8;
+  background: rgba(255, 255, 255, 0.96);
+  color: #1e293b;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+

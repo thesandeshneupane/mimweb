@@ -1,5 +1,44 @@
 (() => {
   const fileName = window.location.pathname.split('/').pop();
+  const themeStorageKey = 'mim-theme';
+  const themeButton = fileName === 'menu.html' ? document.createElement('button') : null;
+  if (themeButton) {
+    themeButton.type = 'button';
+    themeButton.className = 'theme-toggle';
+    themeButton.id = 'themeToggle';
+    document.body.append(themeButton);
+  }
+
+  function applyTheme(theme) {
+    const selectedTheme = theme === 'light' ? 'light' : 'dark';
+    document.body.dataset.theme = selectedTheme;
+    if (!themeButton) return;
+    const nextTheme = selectedTheme === 'dark' ? 'light' : 'dark';
+    themeButton.textContent = selectedTheme === 'dark' ? '☼ Light' : '☾ Dark';
+    themeButton.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+    themeButton.title = `Switch to ${nextTheme} theme`;
+    themeButton.setAttribute('aria-pressed', String(selectedTheme === 'light'));
+  }
+
+  let savedTheme = 'dark';
+  try {
+    savedTheme = localStorage.getItem(themeStorageKey) || 'dark';
+  } catch (error) {
+    console.warn('Could not read the saved theme preference.', error);
+  }
+  applyTheme(savedTheme);
+  if (themeButton) {
+    themeButton.addEventListener('click', () => {
+      const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      try {
+        localStorage.setItem(themeStorageKey, nextTheme);
+      } catch (error) {
+        console.warn('Could not save the theme preference.', error);
+      }
+    });
+  }
+
   const startScreens = {
     '2048.html': '.game-experience-intro',
     'arrowahead.html': '#arrowStartForm',
@@ -305,6 +344,7 @@
   if (is2048 && introOverlay) {
     function allowIntroStart(event) {
       const target = event.target instanceof Element ? event.target : null;
+      if (target?.closest('.theme-toggle')) return;
       if (target?.closest('.game-experience-intro-start')) {
         if (event.type === 'click') {
           introOverlay.remove();
