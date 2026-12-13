@@ -237,9 +237,10 @@
   }
 
   function drawBoard() {
-    context.fillStyle = '#0b1120';
+    const isLightTheme = document.body.dataset.theme === 'light';
+    context.fillStyle = isLightTheme ? '#ffffff' : '#0b1120';
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.strokeStyle = 'rgba(148,163,184,0.12)';
+    context.strokeStyle = isLightTheme ? 'rgba(100,116,139,0.24)' : 'rgba(148,163,184,0.12)';
     context.lineWidth = 1;
     for (let row = 0; row <= ROWS; row += 1) {
       context.beginPath();
@@ -267,7 +268,7 @@
   }
 
   function drawPreview(target, type, previewCanvas) {
-    target.fillStyle = '#0b1120';
+    target.fillStyle = document.body.dataset.theme === 'light' ? '#ffffff' : '#0b1120';
     target.fillRect(0, 0, previewCanvas.width, previewCanvas.height);
     if (!type) return;
     const matrix = SHAPES[type];

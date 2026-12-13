@@ -236,12 +236,13 @@
   }
 
   function drawBlock(block, y = block.y) {
+    const isLightTheme = document.body.dataset.theme === 'light';
     ctx.save();
     ctx.translate(block.x + block.width / 2, y + block.height / 2);
     ctx.rotate(towerLean * Math.min(1, block.layer / 9));
     const gradient = ctx.createLinearGradient(-block.width / 2, -block.height / 2, block.width / 2, block.height / 2);
     gradient.addColorStop(0, block.color);
-    gradient.addColorStop(1, '#0f172a');
+    gradient.addColorStop(1, isLightTheme ? '#e2e8f0' : '#0f172a');
     ctx.fillStyle = gradient;
     roundRect(-block.width / 2, -block.height / 2, block.width, block.height, 4);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.24)';
@@ -250,14 +251,15 @@
   }
 
   function draw() {
+    const isLightTheme = document.body.dataset.theme === 'light';
     const background = ctx.createLinearGradient(0, 0, 0, HEIGHT);
-    background.addColorStop(0, '#0f2e37');
-    background.addColorStop(0.68, '#142b3c');
-    background.addColorStop(1, '#1e293b');
+    background.addColorStop(0, isLightTheme ? '#ffffff' : '#0f2e37');
+    background.addColorStop(0.68, isLightTheme ? '#f1f5f9' : '#142b3c');
+    background.addColorStop(1, isLightTheme ? '#e2e8f0' : '#1e293b');
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
-    ctx.fillStyle = '#334155';
+    ctx.fillStyle = isLightTheme ? '#cbd5e1' : '#334155';
     ctx.fillRect(0, GROUND_Y + cameraOffset, WIDTH, HEIGHT - GROUND_Y);
     ctx.fillStyle = '#64748b';
     ctx.fillRect(0, GROUND_Y + cameraOffset, WIDTH, 4);

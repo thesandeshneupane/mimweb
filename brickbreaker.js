@@ -287,9 +287,10 @@
   }
 
   function draw() {
+    const isLightTheme = document.body.dataset.theme === 'light';
     const background = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-    background.addColorStop(0, '#071226');
-    background.addColorStop(1, '#111d3a');
+    background.addColorStop(0, isLightTheme ? '#ffffff' : '#071226');
+    background.addColorStop(1, isLightTheme ? '#e2e8f0' : '#111d3a');
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
@@ -301,7 +302,7 @@
       ctx.shadowBlur = 0;
     });
 
-    ctx.fillStyle = '#7dd3fc';
+    ctx.fillStyle = isLightTheme ? '#0369a1' : '#7dd3fc';
     ctx.shadowColor = '#38bdf8';
     ctx.shadowBlur = 18;
     roundedRect(paddle.x, paddle.y, paddle.width, paddle.height, 8);
@@ -309,7 +310,7 @@
 
     ctx.beginPath();
     ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
-    ctx.fillStyle = '#f8fafc';
+    ctx.fillStyle = isLightTheme ? '#0f172a' : '#f8fafc';
     ctx.fill();
 
     if (level > 50) {

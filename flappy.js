@@ -285,16 +285,17 @@ class FlappyGame {
     const ctx = this.ctx;
     const width = this.canvas.width;
     const height = this.canvas.height;
+    const isLightTheme = document.body.dataset.theme === 'light';
 
     ctx.clearRect(0, 0, width, height);
-    ctx.fillStyle = '#0d1b2a';
+    ctx.fillStyle = isLightTheme ? '#ffffff' : '#0d1b2a';
     ctx.fillRect(0, 0, width, height);
 
-    ctx.fillStyle = '#11263f';
+    ctx.fillStyle = isLightTheme ? '#e2e8f0' : '#11263f';
     ctx.fillRect(0, 0, width, 60);
     ctx.fillRect(0, height - 60, width, 60);
 
-    ctx.strokeStyle = '#ff0044';
+    ctx.strokeStyle = isLightTheme ? '#64748b' : '#ff0044';
     ctx.lineWidth = 2;
     ctx.strokeRect(0, 0, width, height);
 
@@ -303,7 +304,7 @@ class FlappyGame {
 
     if (!this.isRunning && !this.isGameOver) {
       ctx.font = '18px "Press Start 2P", monospace';
-      ctx.fillStyle = '#7dd3fc';
+      ctx.fillStyle = isLightTheme ? '#1e293b' : '#7dd3fc';
       ctx.textAlign = 'center';
       ctx.fillText('Click or press Space to flap', width / 2, height / 2 + 20);
       ctx.fillText('Avoid pipes and stay inside the screen', width / 2, height / 2 + 44);

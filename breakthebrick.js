@@ -372,16 +372,17 @@
   }
 
   function draw() {
+    const isLightTheme = document.body.dataset.theme === 'light';
     const background = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-    background.addColorStop(0, '#081323');
-    background.addColorStop(1, '#17283e');
+    background.addColorStop(0, isLightTheme ? '#ffffff' : '#081323');
+    background.addColorStop(1, isLightTheme ? '#e2e8f0' : '#17283e');
     ctx.fillStyle = background;
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
 
     bricks.forEach((brick) => {
       ctx.fillStyle = brick.color;
       roundedRect(brick.x, brick.y, brick.width, brick.height, 4);
-      ctx.fillStyle = '#10202b';
+      ctx.fillStyle = isLightTheme ? '#1e293b' : '#10202b';
       ctx.font = '700 11px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -398,20 +399,20 @@
       ctx.arc(pickup.x, pickup.y, pickup.radius - 2, 0, Math.PI * 2);
       ctx.fillStyle = '#34d399';
       ctx.fill();
-      ctx.fillStyle = '#063b32';
+      ctx.fillStyle = isLightTheme ? '#14532d' : '#063b32';
       ctx.font = '800 18px Segoe UI, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('+', pickup.x, pickup.y - 1);
     });
 
-    ctx.fillStyle = '#67e8f9';
+    ctx.fillStyle = isLightTheme ? '#0369a1' : '#67e8f9';
     roundedRect(paddle.x, paddle.y, paddle.width, paddle.height, 7);
 
     balls.forEach((ball) => {
       ctx.beginPath();
       ctx.arc(ball.x, ball.y, ball.radius, 0, Math.PI * 2);
-      ctx.fillStyle = '#f8fafc';
+      ctx.fillStyle = isLightTheme ? '#0f172a' : '#f8fafc';
       ctx.fill();
     });
 

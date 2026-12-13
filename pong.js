@@ -61,10 +61,11 @@ function updatePongLabels() {
 }
 
 function drawPongField() {
+  const isLightTheme = document.body.dataset.theme === 'light';
   pongContext.clearRect(0,0,pongCanvas.width,pongCanvas.height);
-  pongContext.fillStyle = '#020617';
+  pongContext.fillStyle = isLightTheme ? '#ffffff' : '#020617';
   pongContext.fillRect(0,0,pongCanvas.width,pongCanvas.height);
-  pongContext.strokeStyle = '#38bdf8';
+  pongContext.strokeStyle = isLightTheme ? '#94a3b8' : '#38bdf8';
   pongContext.lineWidth = 2;
   pongContext.setLineDash([10,10]);
   pongContext.beginPath();
@@ -72,12 +73,12 @@ function drawPongField() {
   pongContext.lineTo(pongCanvas.width/2,pongCanvas.height);
   pongContext.stroke();
   pongContext.setLineDash([]);
-  pongContext.fillStyle = '#e2e8f0';
+  pongContext.fillStyle = isLightTheme ? '#1e293b' : '#e2e8f0';
   pongContext.fillRect(15,leftPaddleY,12,90);
   pongContext.fillRect(pongCanvas.width-27,rightPaddleY,12,90);
   pongContext.beginPath();
   pongContext.arc(ballX,ballY,8,0,Math.PI*2);
-  pongContext.fillStyle = '#f8fafc';
+  pongContext.fillStyle = isLightTheme ? '#0f172a' : '#f8fafc';
   pongContext.fill();
 }
 

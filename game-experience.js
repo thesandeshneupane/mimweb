@@ -68,6 +68,7 @@
     'sudoku.html': '#sudokuSetup',
     'tetris.html': '#tetrisOverlay',
     'tictactoe.html': '#setupPanel',
+    'wordle.html': '#wordleIntro',
     'wordguess.html': '#wordSetupStage'
   };
   const controlInstructions = {
@@ -99,6 +100,7 @@
     'sudoku.html': 'Touch: tap a cell, then tap a number on the number pad.',
     'tetris.html': 'Keyboard: Left/Right move, Down soft-drops, Up/X rotates, Z reverse-rotates, Space hard-drops, C holds, and P pauses. Touch: tap the board to rotate; swipe left/right to move, down to soft-drop, or up to hard-drop.',
     'tictactoe.html': 'Touch: tap an empty square to place your mark.',
+    'wordle.html': 'Keyboard: type a five-letter word, press Enter to submit, and Backspace to erase. Touch: tap the letters and Enter key on the on-screen keyboard.',
     'wordguess.html': 'Touch: tap letters on the on-screen keyboard to guess the word.'
   };
   const winExplanations = {
@@ -130,6 +132,7 @@
     'sudoku.html': 'The puzzle was completed with every row, column, and box valid.',
     'tetris.html': 'The stack reached the top; the score and cleared lines show how far the player got.',
     'tictactoe.html': "Three of the winner's marks form a row, column, or diagonal; the winning line is highlighted.",
+    'wordle.html': 'The hidden five-letter answer was guessed in six attempts or fewer.',
     'wordguess.html': 'The winner revealed the hidden word or kept it hidden until the guesses ran out.'
   };
   const startScreenSelector = startScreens[fileName];
@@ -187,7 +190,8 @@
     'flappy.html': ['#flappyGameOver'],
     'pong.html': ['#pongEndActions:not(.hidden)'],
     'retro.html': ['#retro-gameover-screen.active'],
-    '2048.html': ['#tile2048Overlay:not(.hidden)']
+    '2048.html': ['#tile2048Overlay:not(.hidden)'],
+    'wordle.html': ['#wordleResult:not([hidden])']
   }[fileName] || [];
   let announcementElement = null;
   let announcementTimer = null;

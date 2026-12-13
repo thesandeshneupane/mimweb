@@ -832,6 +832,237 @@ button {
   outline-offset: 3px;
 }
 
+.wordle-panel {
+  display: flex;
+  width: min(94vw, 560px);
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.wordle-heading {
+  width: 100%;
+}
+
+.wordle-heading h1 {
+  color: #f8fafc;
+  font-size: 2.2rem;
+}
+
+.wordle-kicker {
+  color: #86efac;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.wordle-intro {
+  display: grid;
+  width: min(100%, 460px);
+  justify-items: center;
+  gap: 14px;
+  padding: 22px;
+  border: 1px solid #334155;
+  border-radius: 16px;
+  background: #0f172a;
+}
+
+.wordle-intro h2,
+.wordle-result h2 {
+  color: #f8fafc;
+  font-size: 1.4rem;
+}
+
+.wordle-intro p,
+.wordle-result p {
+  color: #cbd5e1;
+  line-height: 1.55;
+}
+
+.wordle-game {
+  display: grid;
+  width: min(100%, 520px);
+  justify-items: center;
+  gap: 12px;
+}
+
+.wordle-intro[hidden],
+.wordle-game[hidden],
+.wordle-result[hidden] {
+  display: none;
+}
+
+.wordle-status {
+  min-height: 1.5em;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.wordle-board {
+  display: grid;
+  width: min(100%, 330px);
+  grid-template-rows: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.wordle-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wordle-tile {
+  display: grid;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 2px solid #475569;
+  border-radius: 5px;
+  background: #0b1120;
+  color: #f8fafc;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.wordle-tile.is-filled {
+  border-color: #94a3b8;
+}
+
+.wordle-tile.is-correct,
+.wordle-key.is-correct {
+  border-color: #16a34a;
+  background: #15803d;
+  color: #ffffff;
+}
+
+.wordle-tile.is-present,
+.wordle-key.is-present {
+  border-color: #ca8a04;
+  background: #a16207;
+  color: #ffffff;
+}
+
+.wordle-tile.is-absent,
+.wordle-key.is-absent {
+  border-color: #475569;
+  background: #334155;
+  color: #ffffff;
+}
+
+.wordle-keyboard {
+  display: grid;
+  width: min(100%, 520px);
+  gap: 7px;
+}
+
+.wordle-keyboard-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+.wordle-key {
+  min-width: 0;
+  min-height: 44px;
+  max-width: 42px;
+  flex: 1;
+  padding: 4px 2px;
+  border: 1px solid #64748b;
+  border-radius: 6px;
+  background: #475569;
+  color: #f8fafc;
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wordle-key-action {
+  max-width: 72px;
+  flex: 1.6;
+  font-size: 0.68rem;
+}
+
+.wordle-key:hover {
+  filter: brightness(1.15);
+}
+
+.wordle-key:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+
+.wordle-result {
+  display: grid;
+  width: min(100%, 460px);
+  justify-items: center;
+  gap: 12px;
+  margin-top: 4px;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .wordle-panel {
+    gap: 10px;
+  }
+
+  .wordle-keyboard-row {
+    gap: 3px;
+  }
+
+  .wordle-key {
+    min-height: 38px;
+    font-size: 0.75rem;
+  }
+}
+
+body[data-theme="light"] .wordle-intro {
+  border-color: #cbd5e1;
+  background: #f1f5f9;
+}
+
+body[data-theme="light"] .wordle-panel .wordle-intro :is(h2, p),
+body[data-theme="light"] .wordle-panel .wordle-result :is(h2, p),
+body[data-theme="light"] .wordle-status {
+  color: #1e293b;
+}
+
+body[data-theme="light"] .wordle-tile {
+  border-color: #94a3b8;
+  background: #ffffff;
+  color: #1e293b;
+}
+
+body[data-theme="light"] .wordle-tile.is-correct,
+body[data-theme="light"] .wordle-key.is-correct {
+  border-color: #15803d;
+  background: #15803d;
+  color: #ffffff;
+}
+
+body[data-theme="light"] .wordle-tile.is-present,
+body[data-theme="light"] .wordle-key.is-present {
+  border-color: #a16207;
+  background: #a16207;
+  color: #ffffff;
+}
+
+body[data-theme="light"] .wordle-tile.is-absent,
+body[data-theme="light"] .wordle-key.is-absent {
+  border-color: #475569;
+  background: #475569;
+  color: #ffffff;
+}
+
+body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .backgammon-point, .gomoku-cell, .ludo-board-die, .morris-node, .arrowahead-button, .snake-direction-btn, .wordle-key)) {
+  border-color: #94a3b8;
+  background-color: #e2e8f0;
+  color: #1e293b;
+}
+
 .game-search-results {
   margin-top: 12px;
   color: #cbd5e1;
@@ -7420,13 +7651,13 @@ body[data-theme="light"] .game-container :is(input, select, textarea) {
   color-scheme: light;
 }
 
-body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .ludo-board-die, .arrowahead-button, .snake-direction-btn)) {
+body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .backgammon-point, .gomoku-cell, .ludo-board-die, .morris-node, .arrowahead-button, .snake-direction-btn, .wordle-key)) {
   border-color: #94a3b8;
   background-color: #e2e8f0;
   color: #1e293b;
 }
 
-body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .ludo-board-die, .arrowahead-button, .snake-direction-btn)):is(.active, [aria-pressed="true"], [aria-selected="true"]) {
+body[data-theme="light"] .game-container button:not(:is(.cell, .backgammon-bar, .backgammon-off-tray, .backgammon-point, .gomoku-cell, .ludo-board-die, .morris-node, .arrowahead-button, .snake-direction-btn, .wordle-key)):is(.active, [aria-pressed="true"], [aria-selected="true"]) {
   border-color: #0284c7;
   background-color: #dbeafe;
   color: #0c4a6e;
@@ -7526,5 +7757,362 @@ body[data-theme="light"] .theme-toggle {
 .theme-toggle:focus-visible {
   outline: 2px solid #38bdf8;
   outline-offset: 3px;
+}
+
+.game-container {
+  --playfield-background: #0b1120;
+  --playfield-cell: #1e293b;
+  --playfield-alt-cell: #334155;
+  --playfield-border: #475569;
+  --playfield-grid: #64748b;
+  --playfield-text: #f8fafc;
+  --playfield-muted: #cbd5e1;
+}
+
+body[data-theme="light"] .game-container {
+  --playfield-background: #ffffff;
+  --playfield-cell: #ffffff;
+  --playfield-alt-cell: #e2e8f0;
+  --playfield-border: #94a3b8;
+  --playfield-grid: #64748b;
+  --playfield-text: #1e293b;
+  --playfield-muted: #475569;
+}
+
+body[data-theme="light"] .game-container[class*="panel"] {
+  background-color: #ffffff;
+}
+
+body[data-theme] .game-container :is(.board, .connect-cell, .reversi-board, .reversi-cell, .gomoku-board, .memory-card, .minesweeper-board, .minesweeper-cell, .snake-board, .ludo-board, .ludo-cell, .snl-board, .snl-cell, .sudoku-board, .sudoku-cell, .morris-board, .mancala-board, .mancala-pit, .mancala-store, .backgammon-board, .backgammon-bar, .backgammon-off-tray, .chess-board, .chess-square, .tile2048-board-wrap, .tile2048-cell, .battleship-board, .arrowahead-board-wrap, .arrowahead-tile) {
+  border-color: var(--playfield-border);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .board {
+  background: var(--playfield-background);
+}
+
+body[data-theme] .tic-tac-toe-panel .cell {
+  border: 1px solid var(--playfield-border);
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .tic-tac-toe-panel .cell.x {
+  color: #ef4444;
+}
+
+body[data-theme] .tic-tac-toe-panel .cell.o {
+  color: #2563eb;
+}
+
+body[data-theme] .tic-tac-toe-panel .cell:hover:not(.win) {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .tic-tac-toe-panel .cell.win {
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(134, 239, 172, 0.2));
+}
+
+body[data-theme] .game-container .tile2048-board-wrap,
+body[data-theme] .game-container .tile2048-cell,
+body[data-theme] .game-container .battleship-board,
+body[data-theme] .game-container .arrowahead-board-wrap,
+body[data-theme] .game-container .arrowahead-tile,
+body[data-theme] .game-container .connect-cell,
+body[data-theme] .game-container .reversi-board,
+body[data-theme] .game-container .reversi-cell,
+body[data-theme] .game-container .memory-card,
+body[data-theme] .game-container .minesweeper-board,
+body[data-theme] .game-container .snake-board,
+body[data-theme] .game-container .ludo-board,
+body[data-theme] .game-container .snl-board,
+body[data-theme] .game-container .sudoku-board,
+body[data-theme] .game-container .morris-board,
+body[data-theme] .game-container .mancala-board,
+body[data-theme] .game-container .backgammon-board,
+body[data-theme] .game-container .chess-board {
+  background: var(--playfield-background);
+}
+
+body[data-theme] .game-container .tile2048-cell,
+body[data-theme] .game-container .arrowahead-tile,
+body[data-theme] .game-container .connect-cell,
+body[data-theme] .game-container .reversi-cell,
+body[data-theme] .game-container .memory-card,
+body[data-theme] .game-container .sudoku-cell,
+body[data-theme] .game-container .chess-square.light {
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .tile2048-cell[class*="tile2048-"] {
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .battleship-cell:not(.ship, .hit, .miss, .preview-valid, .preview-invalid) {
+  border-color: var(--playfield-border);
+  background: var(--playfield-cell);
+}
+
+body[data-theme] .game-container .battleship-axis {
+  color: var(--playfield-muted);
+}
+
+body[data-theme] .game-container .arrowahead-arrow:hover,
+body[data-theme] .game-container .arrowahead-arrow.arrowahead-trail,
+body[data-theme] .game-container .arrowahead-arrow.arrowahead-locked,
+body[data-theme] .game-container .arrowahead-arrow.arrowahead-exit {
+  border-color: var(--playfield-border);
+  background: var(--playfield-alt-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .arrowahead-arrow.arrowahead-trail {
+  box-shadow: inset 0 0 0 3px var(--playfield-text);
+}
+
+body[data-theme] .game-container .arrowahead-glyph,
+body[data-theme] .game-container .arrowahead-marker {
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .checkers-square.light,
+body[data-theme] .game-container .chess-square.light {
+  background: var(--playfield-cell);
+}
+
+body[data-theme] .game-container .checkers-square.dark,
+body[data-theme] .game-container .chess-square.dark {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme="dark"] .game-container .chess-square.piece-black {
+  color: #cbd5e1;
+  text-shadow: 0 1px 2px #020617;
+}
+
+body[data-theme="light"] .game-container .chess-square.piece-white {
+  color: #fffaf0;
+}
+
+body[data-theme] .game-container .reversi-cell.legal,
+body[data-theme] .game-container .reversi-cell.legal:hover {
+  background: radial-gradient(circle, var(--playfield-grid) 0 10%, var(--playfield-cell) 12%);
+}
+
+body[data-theme] .game-container .gomoku-board {
+  border-color: var(--playfield-border);
+  background-color: var(--playfield-background);
+  background-image:
+    linear-gradient(var(--playfield-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--playfield-grid) 1px, transparent 1px);
+}
+
+body[data-theme] .game-container .gomoku-cell {
+  background: transparent;
+}
+
+body[data-theme="light"] .game-container .gomoku-cell:not(.black):not(.white):hover {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+body[data-theme] .game-container .memory-card.is-revealed {
+  border-color: var(--playfield-border);
+  background: var(--playfield-alt-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme="dark"] .game-container .memory-card.is-matched {
+  background: #14532d;
+  color: #f0fdf4;
+}
+
+body[data-theme="light"] .game-container .memory-card.is-matched {
+  background: #dcfce7;
+  color: #14532d;
+}
+
+body[data-theme] .game-container .minesweeper-board {
+  border-color: var(--playfield-border);
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .game-container .minesweeper-cell,
+body[data-theme] .game-container .minesweeper-cell.is-revealed {
+  border-color: var(--playfield-border);
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .minesweeper-cell:not(:disabled):hover {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .game-container .snake-cell:not(.snake-body, .snake-head, .snake-food, .snake-bonus-food) {
+  background: var(--playfield-cell);
+}
+
+body[data-theme] .game-container :is(.ludo-cell, .ludo-base-red, .ludo-base-green, .ludo-base-yellow, .ludo-base-blue, .ludo-track, .ludo-safe) {
+  background: var(--playfield-cell);
+}
+
+body[data-theme] .game-container .ludo-cell {
+  border-color: var(--playfield-border);
+}
+
+body[data-theme] .game-container .snl-cell,
+body[data-theme] .game-container .snl-cell.is-light,
+body[data-theme] .game-container .snl-cell.is-finish {
+  border-color: var(--playfield-border);
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+  box-shadow: none;
+}
+
+body[data-theme] .game-container .snl-cell:nth-child(even) {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .game-container .snl-square-number {
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .sudoku-board {
+  border-color: var(--playfield-border);
+  background: var(--playfield-border);
+}
+
+body[data-theme] .game-container .sudoku-cell {
+  border-color: var(--playfield-border);
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .sudoku-cell:hover:not(:disabled),
+body[data-theme] .game-container .sudoku-cell.is-matching {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .game-container .sudoku-cell.is-given {
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .sudoku-cell.is-conflict,
+body[data-theme] .game-container .sudoku-cell.is-error {
+  background: #7f1d1d;
+  color: #fecaca;
+}
+
+body[data-theme="light"] .game-container .sudoku-cell.is-conflict,
+body[data-theme="light"] .game-container .sudoku-cell.is-error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+body[data-theme] .game-container .sudoku-notes {
+  color: #93c5fd;
+}
+
+body[data-theme="light"] .game-container .sudoku-notes {
+  color: #1d4ed8;
+}
+
+body[data-theme] .game-container .mancala-pit,
+body[data-theme] .game-container .mancala-store {
+  background: var(--playfield-cell);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+body[data-theme] .game-container .mancala-store {
+  border-color: var(--mancala-player-color);
+}
+
+body[data-theme] .game-container .mancala-pit-count {
+  border-color: var(--playfield-border);
+  background: var(--playfield-alt-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .mancala-store-name,
+body[data-theme] .game-container .mancala-store-score,
+body[data-theme] .game-container .mancala-store-caption {
+  color: var(--playfield-text);
+  text-shadow: none;
+}
+
+body[data-theme] .game-container .morris-lines g {
+  stroke: var(--playfield-text);
+}
+
+body[data-theme] .game-container .morris-node:not(.has-piece, .is-valid-target)::before {
+  border-color: var(--playfield-text);
+  background: var(--playfield-background);
+}
+
+body[data-theme] .game-container .backgammon-board {
+  border-color: var(--playfield-border);
+}
+
+body[data-theme] .game-container .backgammon-point:nth-child(odd) .backgammon-triangle {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .game-container .minesweeper-cell.is-flagged {
+  background: #fde68a;
+  color: #991b1b;
+}
+
+body[data-theme] .game-container .minesweeper-cell.is-mine {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+body[data-theme] .game-container .minesweeper-cell.is-hit {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+body[data-theme] .game-container .minesweeper-cell.is-wrong-flag {
+  background: #fca5a5;
+  color: #7f1d1d;
+}
+
+body[data-theme] .game-container .backgammon-point:nth-child(even) .backgammon-triangle {
+  background: var(--playfield-cell);
+}
+
+body[data-theme] .game-container .backgammon-point.is-occupied:nth-child(odd) .backgammon-triangle,
+body[data-theme] .game-container .backgammon-point.is-occupied:nth-child(even) .backgammon-triangle {
+  background: var(--playfield-alt-cell);
+}
+
+body[data-theme] .game-container :is(.backgammon-bar, .backgammon-off-tray) {
+  background: var(--playfield-cell);
+  color: var(--playfield-text);
+}
+
+body[data-theme] .game-container .tetris-stage,
+body[data-theme] .game-container .brickbreaker-stage,
+body[data-theme] .game-container .stackit-stage,
+body[data-theme] .game-container .flappy-canvas-wrapper,
+body[data-theme] .game-container .pong-arena {
+  border-color: var(--playfield-border);
+  background: var(--playfield-background);
+}
+
+body[data-theme] .game-container .dots-board {
+  border-color: var(--playfield-border);
+  background: var(--playfield-background);
+}
+
+body[data-theme] .game-container .dots-dot {
+  fill: var(--playfield-text);
+  stroke: var(--playfield-background);
+}
+
+body[data-theme] .game-container .dots-edge:not(.is-claimed) .dots-edge-line {
+  stroke: var(--playfield-muted);
 }
 

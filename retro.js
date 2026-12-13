@@ -66,21 +66,22 @@ class Renderer {
   }
 
   clear() {
-    this.ctx.fillStyle = this.colors.sky;
+    this.ctx.fillStyle = document.body.dataset.theme === 'light' ? '#ffffff' : '#020617';
     this.ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
   }
 
   drawRoad(speed) {
     const ctx = this.ctx;
+    const isLightTheme = document.body.dataset.theme === 'light';
 
     // Grass
-    ctx.fillStyle = this.colors.grass;
+    ctx.fillStyle = isLightTheme ? '#f1f5f9' : '#0f172a';
     ctx.fillRect(0, 0, this.roadX, this.canvas.height);
     ctx.fillRect(this.roadX + this.roadWidth, 0,
       this.canvas.width - this.roadX - this.roadWidth, this.canvas.height);
 
     // Draw grass stripes for movement feel
-    ctx.fillStyle = '#005500';
+    ctx.fillStyle = isLightTheme ? '#e2e8f0' : '#1e293b';
     for (let y = this.lineOffset % 40; y < this.canvas.height; y += 40) {
       ctx.fillRect(0, y, this.roadX - this.shoulderWidth, 4);
       ctx.fillRect(this.roadX + this.roadWidth + this.shoulderWidth, y,
@@ -91,7 +92,9 @@ class Renderer {
     for (let y = this.lineOffset % 30; y < this.canvas.height; y += 30) {
       const isWhite = Math.floor(y / 15) % 2 === 0;
 
-      ctx.fillStyle = isWhite ? '#FFFFFF' : '#FF0000';
+      ctx.fillStyle = isLightTheme
+        ? (isWhite ? '#ffffff' : '#94a3b8')
+        : (isWhite ? '#64748b' : '#334155');
 
       // Left shoulder
       ctx.fillRect(this.roadX - this.shoulderWidth, y,
@@ -103,11 +106,11 @@ class Renderer {
     }
 
     // Road surface
-    ctx.fillStyle = this.colors.road;
+    ctx.fillStyle = isLightTheme ? '#ffffff' : '#020617';
     ctx.fillRect(this.roadX, 0, this.roadWidth, this.canvas.height);
 
     // Lane dividers (dashed)
-    ctx.strokeStyle = this.colors.laneDash;
+    ctx.strokeStyle = isLightTheme ? '#94a3b8' : '#475569';
     ctx.lineWidth = 2;
     ctx.setLineDash([20, 20]);
 

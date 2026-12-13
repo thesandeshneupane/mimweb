@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Guess the hidden five-letter word in six tries in Wordle." />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Multiplayer in Multiverse" />
+  <meta property="og:title" content="Wordle | Multiplayer in Multiverse" />
+  <meta property="og:description" content="Use letter clues to guess a five-letter word in six attempts." />
+  <meta name="twitter:card" content="summary" />
+  <title>Wordle | Multiplayer in Multiverse</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="game-screen">
+      <div class="game-container wordle-panel">
+        <a class="back-btn" href="menu.html">← Back to Menu</a>
+        <header class="wordle-heading">
+          <p class="wordle-kicker">Six guesses · One word</p>
+          <h1>Wordle</h1>
+        </header>
+
+        <section class="wordle-intro" id="wordleIntro" aria-labelledby="wordleIntroTitle">
+          <h2 id="wordleIntroTitle">Ready to play?</h2>
+          <p>Guess the hidden five-letter word. Green means the letter is in the right place; yellow means it belongs somewhere else.</p>
+          <button class="start-btn" id="wordleStart" type="button">Start Game</button>
+        </section>
+
+        <section class="wordle-game" id="wordleGame" hidden aria-label="Wordle puzzle">
+          <p class="wordle-status" id="wordleStatus" role="status" aria-live="polite">Guess a five-letter word.</p>
+          <div class="wordle-board" id="wordleBoard" role="grid" aria-label="Six guesses with five letters each"></div>
+          <div class="wordle-keyboard" id="wordleKeyboard" role="group" aria-label="On-screen keyboard"></div>
+          <section class="wordle-result gameover-panel" id="wordleResult" hidden aria-live="polite" aria-labelledby="wordleResultTitle">
+            <h2 id="wordleResultTitle">Puzzle complete</h2>
+            <p id="wordleResultMessage"></p>
+            <button class="start-btn" id="wordleRestart" type="button">Play Again</button>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="wordle.js"></script>
+  <script src="game-experience.js"></script>
+</body>
+</html>
